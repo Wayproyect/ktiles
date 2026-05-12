@@ -39,7 +39,7 @@ export function PianoKeyboard({ activeNote, onKeyPress, highlightedKeys = [], sh
   };
 
   return (
-    <div className="flex justify-center items-stretch h-64 w-full max-w-2xl mx-auto bg-art-dark p-4 rounded-t-[40px] shadow-2xl overflow-hidden gap-1 hover:perspective-1000">
+    <div className="flex justify-center items-stretch h-32 sm:h-40 md:h-64 w-full max-w-2xl mx-auto bg-art-dark p-2 md:p-4 rounded-t-[30px] md:rounded-t-[40px] shadow-2xl overflow-hidden gap-1 hover:perspective-1000">
       {KEYS.map((key) => {
         const isHighlighted = highlightedKeys.includes(key.note) || activeNote === key.note;
         return (

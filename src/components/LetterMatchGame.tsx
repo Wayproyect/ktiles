@@ -64,12 +64,12 @@ export function LetterMatchGame() {
   };
 
   return (
-    <div className="flex flex-col items-center space-y-8 p-12 bg-white rounded-[60px] border-8 border-art-teal shadow-2xl">
+    <div className="flex flex-col items-center space-y-4 md:space-y-8 p-4 md:p-12 bg-white rounded-[40px] md:rounded-[60px] border-4 md:border-8 border-art-teal shadow-2xl">
       <div className="text-center">
-        <h2 className="text-4xl font-black text-art-teal mb-2 uppercase tracking-tight">Desafío de Letras</h2>
+        <h2 className="text-xl md:text-4xl font-black text-art-teal mb-1 md:mb-2 uppercase tracking-tight">Desafío de Letras</h2>
         <div className="flex justify-center items-center space-x-2 text-art-yellow font-black">
-          <Star fill="currentColor" size={32} />
-          <span className="text-3xl tracking-tighter">{score} / {gameNotes.length}</span>
+          <Star fill="currentColor" size={20} className="md:size-8" />
+          <span className="text-xl md:text-3xl tracking-tighter">{score} / {gameNotes.length}</span>
         </div>
       </div>
 
@@ -82,10 +82,10 @@ export function LetterMatchGame() {
             exit={{ y: -20, opacity: 0 }}
             className="flex flex-col items-center w-full"
           >
-            <div className="text-8xl font-black text-art-dark bg-art-cream px-16 py-10 rounded-[40px] border-b-8 border-art-yellow mb-8 shadow-inner">
+            <div className="text-5xl md:text-8xl font-black text-art-dark bg-art-cream px-8 py-4 md:px-16 md:py-10 rounded-[30px] md:rounded-[40px] border-b-4 md:border-b-8 border-art-yellow mb-4 md:mb-8 shadow-inner">
               {current.letter}
             </div>
-            <p className="text-2xl font-black text-art-teal uppercase mb-8">¿Qué nota es la letra {current.letter}?</p>
+            <p className="text-sm md:text-2xl font-black text-art-teal uppercase mb-4 md:mb-8">¿Qué nota es la letra {current.letter}?</p>
             
             <div className="relative w-full">
               <PianoKeyboard 
@@ -98,14 +98,14 @@ export function LetterMatchGame() {
                 {showFeedback && (
                   <motion.div
                     initial={{ scale: 0 }}
-                    animate={{ scale: 1.5 }}
+                    animate={{ scale: 1.2 }}
                     exit={{ scale: 0 }}
                     className="absolute inset-0 flex items-center justify-center pointer-events-none"
                   >
                     {showFeedback === 'correct' ? (
-                      <CheckCircle2 size={120} className="text-art-teal" strokeWidth={3} />
+                      <CheckCircle2 size={60} className="md:size-[120px] text-art-teal" strokeWidth={3} />
                     ) : (
-                      <XCircle size={120} className="text-art-red" strokeWidth={3} />
+                      <XCircle size={60} className="md:size-[120px] text-art-red" strokeWidth={3} />
                     )}
                   </motion.div>
                 )}
@@ -116,14 +116,14 @@ export function LetterMatchGame() {
           <motion.div
             initial={{ scale: 0.5, opacity: 0 }}
             animate={{ scale: 1, opacity: 1 }}
-            className="flex flex-col items-center space-y-8 py-12"
+            className="flex flex-col items-center space-y-4 md:space-y-8 py-6 md:py-12"
           >
-            <div className="text-9xl animate-bounce">🏆</div>
-            <h3 className="text-5xl font-black text-art-teal uppercase tracking-tighter text-center">¡Maestro del Piano!</h3>
-            <p className="text-2xl text-art-dark/60 font-bold">Eres un genio musical.</p>
+            <div className="text-6xl md:text-9xl animate-bounce">🏆</div>
+            <h3 className="text-2xl md:text-5xl font-black text-art-teal uppercase tracking-tighter text-center">¡Maestro del Piano!</h3>
+            <p className="text-sm md:text-2xl text-art-dark/60 font-bold">Eres un genio musical.</p>
             <button 
               onClick={reset}
-              className="bg-art-red text-white px-12 py-5 rounded-full font-black text-2xl shadow-[0_8px_0_#D64545] hover:transform hover:translate-y-1 active:shadow-none transition-all"
+              className="bg-art-red text-white px-8 py-3 md:px-12 md:py-5 rounded-full font-black text-lg md:text-2xl shadow-[0_4px_0_#D64545] md:shadow-[0_8px_0_#D64545] hover:transform hover:translate-y-1 active:shadow-none transition-all"
             >
               OTRA VEZ
             </button>

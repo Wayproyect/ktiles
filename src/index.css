@@ -10,3 +10,16 @@
   --color-art-yellow: #FFE66D;
   --color-art-dark: #2D3436;
 }
+
+@layer base {
+  html, body, #root {
+    @apply h-full w-full overflow-hidden;
+    overscroll-behavior: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+  
+  body {
+    @apply bg-art-cream;
+    touch-action: manipulation;
+  }
+}
