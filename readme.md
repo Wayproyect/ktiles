@@ -24,6 +24,7 @@ Learn to climb up and down the musical mountain!
 ### 3. 🧩 Letter Match Challenge (C, D, E...)
 A memory and association game to learn scientific pitch notation.
 - Which note is the letter "C"? And "G"?
+- **Reinforcement Learning:** If a mistake is made, the game requires three consecutive correct hits of that note to ensure mastery before moving on.
 - Scoring system and trophies.
 - Become a master by decoding the secret code of music!
 

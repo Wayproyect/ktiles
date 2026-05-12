@@ -19,11 +19,19 @@ export function LetterMatchGame() {
   const [score, setScore] = useState(0);
   const [showFeedback, setShowFeedback] = useState<'correct' | 'wrong' | null>(null);
   const [completed, setCompleted] = useState(false);
+  const [hadMistake, setHadMistake] = useState(false);
+  const [reinforcementCount, setReinforcementCount] = useState(0);
 
   // Shuffle notes for the game
   const gameNotes = useMemo(() => {
     return [...NOTE_PAIRS].sort(() => Math.random() - 0.5);
   }, [completed]);
+
+  // Reset reinforcement state when challenge changes
+  useEffect(() => {
+    setHadMistake(false);
+    setReinforcementCount(0);
+  }, [currentChallenge]);
 
   const current = gameNotes[currentChallenge];
 
@@ -35,8 +43,16 @@ export function LetterMatchGame() {
     const correctBaseNote = current.note.replace(/\d/, '');
 
     if (pressedBaseNote === correctBaseNote) {
-      setScore(score + 1);
       setShowFeedback('correct');
+      
+      // Reinforcement logic: if they made a mistake, they must repeat it 3 times
+      if (hadMistake && reinforcementCount < 2) {
+        setReinforcementCount(prev => prev + 1);
+        setTimeout(() => setShowFeedback(null), 800);
+        return;
+      }
+
+      setScore(score + 1);
       setTimeout(() => {
         if (currentChallenge === gameNotes.length - 1) {
           setCompleted(true);
@@ -51,6 +67,7 @@ export function LetterMatchGame() {
         }
       }, 1000);
     } else {
+      setHadMistake(true);
       setShowFeedback('wrong');
       setTimeout(() => setShowFeedback(null), 1000);
     }
@@ -85,7 +102,9 @@ export function LetterMatchGame() {
             <div className="text-5xl md:text-8xl font-black text-art-dark bg-art-cream px-8 py-4 md:px-16 md:py-10 rounded-[30px] md:rounded-[40px] border-b-4 md:border-b-8 border-art-yellow mb-4 md:mb-8 shadow-inner">
               {current.letter}
             </div>
-            <p className="text-sm md:text-2xl font-black text-art-teal uppercase mb-4 md:mb-8">¿Qué nota es la letra {current.letter}?</p>
+            <p className="text-sm md:text-2xl font-black text-art-teal uppercase mb-4 md:mb-8">
+              {hadMistake ? `¡Reforcemos! (${reinforcementCount + 1}/3)` : `¿Qué nota es la letra ${current.letter}?`}
+            </p>
             
             <div className="relative w-full">
               <PianoKeyboard 

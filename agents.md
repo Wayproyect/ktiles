@@ -61,5 +61,9 @@ The project includes `@google/genai` and a `GEMINI_API_KEY` configuration.
 3. **Accessibility:** Use high-contrast colors and large touch targets (ideal for tablets/mobile).
 4. **Performance:** Avoid re-rendering the entire `PianoKeyboard` on every note; use optimized state updates.
 
+## 🧠 Pedagogical Logic
+
+- **Reinforcement Mode (LetterMatchGame):** If a user incorrectly identifies a note, the game enters a reinforcement state. The user must then hit the correct note 3 times to ensure mastery before moving to the next challenge. This is tracked via `hadMistake` and `reinforcementCount` states.
+
 ---
 *Last Updated: 2026-05-12*

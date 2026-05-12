@@ -24,11 +24,11 @@ export default defineConfig(({ mode }) => {
           description: 'Aprende escalas musicales de forma divertida',
           theme_color: '#FF6B6B',
           background_color: '#FFF9E6',
-          display: 'standalone',
+          display: 'fullscreen',
           display_override: ['window-controls-overlay', 'standalone', 'minimal-ui'],
           start_url: '/ktiles/',
           scope: '/ktiles/',
-          orientation: 'any',
+          orientation: 'portrait',
           icons: [
             {
               src: 'icon-192.png',
